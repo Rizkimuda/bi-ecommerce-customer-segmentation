@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -130,15 +131,24 @@ with st.sidebar:
     """)
 
     st.markdown("---")
-    st.subheader("📂 Unggah Data (Opsional)")
+    st.subheader("📂 Data Pelanggan (`customer_segments.csv`)")
+    default_csv_local = os.path.join(os.path.dirname(__file__), "customer_segments.csv")
+    fallback_csv = r"D:\Downloads\customer_segments.csv"
+
     uploaded_file = st.file_uploader(
-        "Unggah CSV hasil ekspor Colab (`customer_segments.csv`)",
+        "Unggah CSV lain (opsional, menggantikan data default)",
         type=["csv"],
-        help="Jika diunggah, dashboard akan menampilkan preview data pelanggan Anda."
+        help="Secara default dashboard otomatis memuat customer_segments.csv."
     )
     if uploaded_file is not None:
         user_df = pd.read_csv(uploaded_file)
-        st.success(f"Berhasil memuat {len(user_df):,} baris!")
+        st.success(f"Berhasil memuat {len(user_df):,} baris dari file unggahan!")
+    elif os.path.exists(default_csv_local):
+        user_df = pd.read_csv(default_csv_local)
+        st.success(f"Otomatis memuat `customer_segments.csv` ({len(user_df):,} baris)")
+    elif os.path.exists(fallback_csv):
+        user_df = pd.read_csv(fallback_csv)
+        st.success(f"Otomatis memuat `D:\\Downloads\\customer_segments.csv` ({len(user_df):,} baris)")
     else:
         user_df = None
 
