@@ -176,7 +176,7 @@ header[data-testid="stHeader"] {{
 }}
 
 .block-container {{
-    padding-top: 1.4rem !important;
+    padding-top: 3.6rem !important;
     padding-bottom: 2.2rem !important;
     padding-left: 2rem !important;
     padding-right: 2rem !important;
