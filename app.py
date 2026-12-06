@@ -204,29 +204,43 @@ section[data-testid="stSidebar"] div.stButton > button[kind="primary"] {
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-top: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 15px;
-    padding: 16px 18px;
+    padding: 14px 16px;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
     transition: transform 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 100%;
 }
 .kpi-card:hover {
     transform: translateY(-2px);
     border-color: rgba(255, 122, 51, 0.30);
 }
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 12px;
+    width: 100%;
+}
 .kpi-label {
-    font-size: 12px;
+    font-size: clamp(11px, 0.9vw, 12px);
     font-weight: 500;
     color: #8b93a7;
     margin-bottom: 10px;
     letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .kpi-bottom {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px 8px;
 }
 .kpi-value {
-    font-size: 24px;
+    font-size: clamp(18px, 1.5vw, 24px);
     font-weight: 700;
     color: #f8fafc;
     font-variant-numeric: tabular-nums;
@@ -826,16 +840,42 @@ if st.session_state.active_page == "overview":
     main_col, right_col = st.columns([2.15, 1.0], gap="medium")
 
     with main_col:
-        # Row 1: 4 Glass KPI Cards (clean & compact like the reference image)
-        k1, k2, k3, k4 = st.columns(4)
-        with k1:
-            render_kpi_card("Total Revenue Bersih", "$26.25M", "3 Kanal", "pill-orange")
-        with k2:
-            render_kpi_card("Pelanggan Unik", "487,951", "2024–2026", "pill-slate")
-        with k3:
-            render_kpi_card("Transaksi Bersih", "489,897", "49.0%", "pill-green")
-        with k4:
-            render_kpi_card("Transaksi Awal", "1,000,123", "62 Kolom", "pill-blue")
+        # Row 1: 4 Glass KPI Cards (responsive grid for sidebar open/closed)
+        st.markdown(
+            """
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Revenue Bersih</div>
+                    <div class="kpi-bottom">
+                        <div class="kpi-value">$26.25M</div>
+                        <span class="kpi-pill pill-orange">3 Kanal</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Pelanggan Unik</div>
+                    <div class="kpi-bottom">
+                        <div class="kpi-value">487,951</div>
+                        <span class="kpi-pill pill-slate">2024–2026</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Transaksi Bersih</div>
+                    <div class="kpi-bottom">
+                        <div class="kpi-value">489,897</div>
+                        <span class="kpi-pill pill-green">49.0%</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Transaksi Awal</div>
+                    <div class="kpi-bottom">
+                        <div class="kpi-value">1,000,123</div>
+                        <span class="kpi-pill pill-blue">62 Kolom</span>
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
         st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
 
@@ -1174,43 +1214,55 @@ elif st.session_state.active_page == "eval":
 
     st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
 
-    c_heat, c_snake = st.columns(2, gap="medium")
-    with c_heat:
-        with st.container(border=True):
-            z_matrix = centroid_std.set_index("segment")[FEATURES]
-            fig_hm = px.imshow(
-                z_matrix,
-                text_auto=".2f",
-                color_continuous_scale=["#ef4444", "#1e293b", "#ff7a33"],
-                color_continuous_midpoint=0,
-                aspect="auto",
-                title="Heatmap Centroid Klaster (Z-Score)",
-            )
-            style_plotly_glass(fig_hm, height=360, show_legend=False)
-            fig_hm.update_xaxes(tickangle=-25)
-            st.plotly_chart(fig_hm, width="stretch")
+    with st.container(border=True):
+        z_matrix = centroid_std.set_index("segment")[FEATURES]
+        fig_hm = px.imshow(
+            z_matrix,
+            text_auto=".2f",
+            color_continuous_scale=["#ef4444", "#1e293b", "#ff7a33"],
+            color_continuous_midpoint=0,
+            aspect="auto",
+            title="Heatmap Centroid Klaster (Z-Score)",
+        )
+        style_plotly_glass(fig_hm, height=340, show_legend=False)
+        fig_hm.update_traces(textfont=dict(size=12))
+        fig_hm.update_xaxes(tickangle=-20, dtick=1)
+        fig_hm.update_layout(margin=dict(l=16, r=24, t=48, b=60))
+        st.plotly_chart(fig_hm, width="stretch")
 
-    with c_snake:
-        with st.container(border=True):
-            snake_df = centroid_std.melt(
-                id_vars=["cluster", "segment"],
-                value_vars=FEATURES,
-                var_name="Fitur",
-                value_name="Z-Score",
-            )
-            fig_snake = px.line(
-                snake_df,
-                x="Fitur",
-                y="Z-Score",
-                color="segment",
-                markers=True,
-                color_discrete_map=SEGMENT_COLORS,
-                title="Snake Plot — Karakteristik Pembeda Klaster",
-            )
-            fig_snake.add_hline(y=0, line_dash="dash", line_color="rgba(255,255,255,0.25)")
-            style_plotly_glass(fig_snake, height=360, show_legend=True)
-            fig_snake.update_xaxes(tickangle=-25)
-            st.plotly_chart(fig_snake, width="stretch")
+    st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+
+    with st.container(border=True):
+        snake_df = centroid_std.melt(
+            id_vars=["cluster", "segment"],
+            value_vars=FEATURES,
+            var_name="Fitur",
+            value_name="Z-Score",
+        )
+        fig_snake = px.line(
+            snake_df,
+            x="Fitur",
+            y="Z-Score",
+            color="segment",
+            markers=True,
+            color_discrete_map=SEGMENT_COLORS,
+            title="Snake Plot — Karakteristik Pembeda Klaster",
+        )
+        fig_snake.add_hline(y=0, line_dash="dash", line_color="rgba(255,255,255,0.25)")
+        style_plotly_glass(fig_snake, height=380, show_legend=True)
+        fig_snake.update_xaxes(tickangle=-20, dtick=1)
+        fig_snake.update_layout(
+            legend=dict(
+                orientation="h",
+                yanchor="top",
+                y=-0.26,
+                xanchor="center",
+                x=0.5,
+                title=None,
+            ),
+            margin=dict(l=16, r=16, t=48, b=90),
+        )
+        st.plotly_chart(fig_snake, width="stretch")
 
 
 # ==========================================
