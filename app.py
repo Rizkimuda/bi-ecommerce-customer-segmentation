@@ -1250,7 +1250,7 @@ elif st.session_state.active_page == "eval":
         )
         fig_snake.add_hline(y=0, line_dash="dash", line_color="rgba(255,255,255,0.25)")
         style_plotly_glass(fig_snake, height=380, show_legend=True)
-        fig_snake.update_xaxes(tickangle=-20, dtick=1)
+        fig_snake.update_xaxes(title_text=None, tickangle=-20, dtick=1)
         fig_snake.update_layout(
             legend=dict(
                 orientation="h",
