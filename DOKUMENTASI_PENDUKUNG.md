@@ -113,12 +113,42 @@ Pada rentang bisnis yang mudah diinterpretasikan (`K = 3–6`), **`K = 3`** dipi
 
 ---
 
-## 7. Daftar Tangkapan Layar (Checklist Verifikasi Visual)
+## 7. Tangkapan Layar Verifikasi Visual
 
-Gunakan daftar berikut untuk melampirkan tangkapan layar saat pemeriksaan hasil:
+Seluruh tangkapan layar berikut telah disertakan pada direktori `docs/screenshots/`:
 
-- [ ] **Tangkapan Layar 1**: Onboarding Pop-Up (Langkah 1–4) dalam tampilan Dark Mode (default).
-- [ ] **Tangkapan Layar 2**: Halaman *Overview & Multi-Kanal* dalam Dark Mode (Hitam-Oren).
-- [ ] **Tangkapan Layar 3**: Halaman *Overview & Multi-Kanal* setelah beralih ke Light Mode (Putih-Oren).
-- [ ] **Tangkapan Layar 4**: Halaman *Evaluasi K-Means++* (4 grafik metrik, Heatmap Z-Score, dan Snake Plot).
-- [ ] **Tangkapan Layar 5**: Halaman *Profil 3 Segmen* dan *Strategi & Simulasi*.
+- [x] **Tangkapan Layar 1 — Onboarding Pop-Up (Langkah 1–4) dalam Dark Mode (Default)**:
+  - Langkah 1: [01_onboarding_step1.jpg](docs/screenshots/01_onboarding_step1.jpg)
+  - Langkah 2: [01_onboarding_step2.jpg](docs/screenshots/01_onboarding_step2.jpg)
+  - Langkah 3: [01_onboarding_step3.jpg](docs/screenshots/01_onboarding_step3.jpg)
+  - Langkah 4: [01_onboarding_step4.jpg](docs/screenshots/01_onboarding_step4.jpg)
+- [x] **Tangkapan Layar 2 — Halaman *Overview & Multi-Kanal* dalam Dark Mode (Hitam-Oren)**:
+  - [02_overview_dark.jpg](docs/screenshots/02_overview_dark.jpg)
+- [x] **Tangkapan Layar 3 — Halaman *Overview & Multi-Kanal* setelah beralih ke Light Mode (Putih-Oren)**:
+  - [03_overview_light.jpg](docs/screenshots/03_overview_light.jpg)
+- [x] **Tangkapan Layar 4 — Halaman *Evaluasi K-Means++* (4 Grafik Metrik, Heatmap Z-Score, dan Snake Plot)**:
+  - 4 Grafik Metrik Evaluasi (`K = 2..10`): [04_evaluasi_metrik.jpg](docs/screenshots/04_evaluasi_metrik.jpg)
+  - Heatmap Centroid Klaster (Z-Score): [04_evaluasi_heatmap.jpg](docs/screenshots/04_evaluasi_heatmap.jpg)
+  - Snake Plot Karakteristik Klaster: [04_evaluasi_snakeplot.jpg](docs/screenshots/04_evaluasi_snakeplot.jpg)
+- [x] **Tangkapan Layar 5 — Halaman *Strategi & Simulasi***:
+  - [05_strategi_simulasi.jpg](docs/screenshots/05_strategi_simulasi.jpg)
+
+### Galeri Pratinjau
+
+#### Onboarding Pop-Up (Langkah 1–4)
+![Onboarding Langkah 1](docs/screenshots/01_onboarding_step1.jpg)
+![Onboarding Langkah 2](docs/screenshots/01_onboarding_step2.jpg)
+![Onboarding Langkah 3](docs/screenshots/01_onboarding_step3.jpg)
+![Onboarding Langkah 4](docs/screenshots/01_onboarding_step4.jpg)
+
+#### Overview & Multi-Kanal (Dark Mode & Light Mode)
+![Overview Dark Mode](docs/screenshots/02_overview_dark.jpg)
+![Overview Light Mode](docs/screenshots/03_overview_light.jpg)
+
+#### Evaluasi K-Means++
+![Evaluasi 4 Metrik](docs/screenshots/04_evaluasi_metrik.jpg)
+![Heatmap Centroid](docs/screenshots/04_evaluasi_heatmap.jpg)
+![Snake Plot](docs/screenshots/04_evaluasi_snakeplot.jpg)
+
+#### Strategi & Simulasi
+![Strategi dan Simulasi](docs/screenshots/05_strategi_simulasi.jpg)
